@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국 축구 경기 분석 · 바이브코딩 월드컵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+  :root{
+    --page:#faf9f5; --surface:#ffffff; --surface2:#f4f3ee;
+    --text:#1f1e1c; --text2:#5f5e5a; --text3:#8f8e87;
+    --border:rgba(20,18,14,.12); --border2:rgba(20,18,14,.24);
+    --blue:#2f7fd4; --blue-ink:#0c447c; --blue-bg:#e6f1fb;
+    --coral:#d85a30; --coral-ink:#712b13;
+    --green:#1d9e75; --amber:#ba7517; --amber-ink:#633806; --amber-bg:#faeeda;
+    --gray:#888780; --radius:14px; --radius-sm:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font-family:"Pretendard",-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:840px;margin:0 auto;padding:32px 22px 64px}
+  h1{font-size:28px;font-weight:700;margin:0}
+  .nav{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3);margin-bottom:18px}
+  .nav b{color:var(--text);font-weight:600}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .title{display:flex;align-items:center;gap:11px}
+  .title i{font-size:30px}
+  .demo-tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);font-weight:600}
+  .lead{font-size:15px;color:var(--text2);margin:0 0 22px}
+  .tabs{display:flex;gap:9px;flex-wrap:wrap}
+  .tab{font-size:14px;padding:9px 15px;border-radius:var(--radius-sm);border:1.5px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;transition:.12s}
+  .tab:hover{border-color:var(--blue)}
+  .tab.on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-ink);font-weight:600}
+  .sec{font-size:14px;font-weight:600;color:var(--text2);margin:30px 0 12px;display:flex;align-items:center;gap:7px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+  .score{display:flex;align-items:center;justify-content:center;gap:22px;text-align:center;margin-top:24px}
+  .score .nm{font-size:13px;color:var(--text2)}
+  .score .tag{font-size:16px;font-weight:700}
+  .score .vs{font-size:34px;font-weight:700;letter-spacing:3px}
+  .row{display:grid;grid-template-columns:52px 1fr 116px 1fr 52px;align-items:center;gap:9px;margin-bottom:12px}
+  .row:last-child{margin-bottom:0}
+  .row .v{font-size:14px;font-weight:600}
+  .row .nm{text-align:center;font-size:12.5px;color:var(--text2)}
+  .meter{height:11px;border-radius:6px;background:var(--surface2);overflow:hidden}
+  .meter.r{display:flex;justify-content:flex-end}
+  .meter>div{height:100%}
+  .wp{display:flex;height:34px;border-radius:var(--radius-sm);overflow:hidden;font-size:13px;color:#fff;font-weight:600}
+  .wp>div{display:flex;align-items:center;justify-content:center}
+  .wp-leg{display:flex;justify-content:space-between;margin-top:9px;font-size:13px}
+  .sim label{font-size:13px;color:var(--text2);width:78px}
+  .sim .line{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+  input[type=range]{flex:1;accent-color:var(--blue);height:5px}
+  .sim .out{font-size:13px;font-weight:600;width:42px;text-align:right}
+  .sim .big{display:flex;align-items:baseline;gap:11px}
+  .sim .big .n{font-size:30px;font-weight:700;color:var(--blue)}
+  .note{font-size:12px;color:var(--text3);margin:11px 0 0}
+  .pl{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+  .pl:last-child{margin-bottom:0}
+  .pl .nm{width:118px;font-size:13.5px}
+  .pl .rt{width:38px;text-align:right;font-size:14px;font-weight:600}
+  .cta{margin-top:42px;background:var(--blue-bg);border:1.5px solid var(--blue);border-radius:var(--radius);padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .cta .t{font-size:18px;font-weight:700;color:var(--blue-ink);margin:0}
+  .cta .s{font-size:14px;color:var(--text2);margin:5px 0 0}
+  .cta a{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-size:16px;font-weight:600;padding:13px 22px;border-radius:var(--radius-sm);white-space:nowrap;transition:.12s}
+  .cta a:hover{background:var(--blue-ink)}
+  @media(max-width:560px){.row{grid-template-columns:40px 1fr 74px 1fr 40px;gap:6px}.score{gap:12px}.score .vs{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><b>1. 경기 분석</b><i class="ti ti-chevron-right" style="font-size:15px"></i><span>2. 프로젝트 월드컵</span></div>
+  <div class="head">
+    <div class="title"><i class="ti ti-ball-football"></i><h1>한국 축구 경기 분석</h1></div>
+    <span class="demo-tag">교육용 예시 데이터</span>
+  </div>
+  <p class="lead">상대 시나리오를 골라 스탯을 비교하고, 아래 슬라이더로 승률 변화를 직접 돌려보세요.</p>
+  <div class="tabs" id="tabs"></div>
+
+  <div id="score"></div>
+  <div class="sec"><i class="ti ti-chart-bar" style="font-size:17px"></i>경기 스탯 (한국 · 상대)</div>
+  <div class="card" id="stats"></div>
+  <div class="sec"><i class="ti ti-percentage" style="font-size:17px"></i>예상 결과 확률</div>
+  <div class="card" id="win"></div>
+  <div class="sec"><i class="ti ti-adjustments" style="font-size:17px"></i>승률 시뮬레이터 (간단 모델)</div>
+  <div class="card sim" id="sim"></div>
+  <div class="sec"><i class="ti ti-users" style="font-size:17px"></i>주요 선수 평점</div>
+  <div class="card" id="players"></div>
+
+  <div class="cta">
+    <div>
+      <p class="t">이제 당신 차례입니다</p>
+      <p class="s">이 분석 화면도 코드 한 줄 직접 안 짜고 만들었어요. 그럼 당신은 뭘 만들까요?</p>
+    </div>
+    <a href="worldcup.html">프로젝트 월드컵 시작 <i class="ti ti-arrow-right" style="font-size:19px"></i></a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KOR="#2f7fd4", FOE="#d85a30";
+  var STATS=[{k:"poss",l:"점유율",u:"%"},{k:"shots",l:"슈팅"},{k:"sot",l:"유효슈팅"},{k:"pass",l:"패스 성공률",u:"%"},{k:"xg",l:"기대득점 xG"},{k:"cor",l:"코너킥"}];
+  var M=[
+    {opp:"강팀 · 유럽 시드",sub:"객관적 열세 시나리오",kor:{poss:42,shots:9,sot:3,pass:78,xg:0.9,cor:3},foe:{poss:58,shots:16,sot:6,pass:86,xg:2.1,cor:7},win:18,draw:22,lose:60,pl:[{n:"공격수 No.7",r:6.8},{n:"미드필더 No.10",r:7.1},{n:"수비수 No.4",r:6.4},{n:"골키퍼 No.1",r:7.6}]},
+    {opp:"중위권 · 남미",sub:"백중세 시나리오",kor:{poss:50,shots:13,sot:5,pass:83,xg:1.6,cor:5},foe:{poss:50,shots:12,sot:4,pass:82,xg:1.4,cor:5},win:40,draw:27,lose:33,pl:[{n:"공격수 No.7",r:7.4},{n:"미드필더 No.10",r:7.6},{n:"수비수 No.4",r:7.0},{n:"골키퍼 No.1",r:7.1}]},
+    {opp:"동급 · 아시아",sub:"우세 시나리오",kor:{poss:58,shots:17,sot:7,pass:87,xg:2.3,cor:8},foe:{poss:42,shots:8,sot:2,pass:79,xg:0.7,cor:3},win:64,draw:22,lose:14,pl:[{n:"공격수 No.7",r:8.1},{n:"미드필더 No.10",r:7.9},{n:"수비수 No.4",r:7.5},{n:"골키퍼 No.1",r:6.9}]}
+  ];
+  var cur=1;
+  function tabs(){return M.map(function(m,i){return '<button class="tab'+(i===cur?' on':'')+'" onclick="scSel('+i+')">vs '+m.opp+'</button>';}).join('');}
+  function score(m){var a=Math.round(m.kor.xg),b=Math.round(m.foe.xg);return '<div class="score"><div style="flex:1"><div class="nm">한국</div><div class="tag" style="color:'+KOR+'">KOR</div></div><div class="vs">'+a+' : '+b+'</div><div style="flex:1"><div class="nm">'+m.sub+'</div><div class="tag" style="color:'+FOE+'">'+m.opp.split(" · ")[0]+'</div></div></div>';}
+  function row(m,s){var a=m.kor[s.k],b=m.foe[s.k],tot=a+b||1;var av=s.u==="%"?a+"%":(s.k==="xg"?a.toFixed(1):a),bv=s.u==="%"?b+"%":(s.k==="xg"?b.toFixed(1):b);
+    return '<div class="row"><span class="v" style="text-align:right;color:'+KOR+'">'+av+'</span><div class="meter r"><div style="width:'+Math.round(a/tot*100)+'%;background:'+KOR+'"></div></div><span class="nm">'+s.l+'</span><div class="meter"><div style="width:'+Math.round(b/tot*100)+'%;background:'+FOE+'"></div></div><span class="v" style="color:'+FOE+'">'+bv+'</span></div>';}
+  function win(m){return '<div class="wp"><div style="width:'+m.win+'%;background:'+KOR+'">승</div><div style="width:'+m.draw+'%;background:#888780">무</div><div style="width:'+m.lose+'%;background:'+FOE+'">패</div></div><div class="wp-leg"><span style="color:'+KOR+';font-weight:600">승 '+m.win+'%</span><span style="color:var(--text2)">무 '+m.draw+'%</span><span style="color:'+FOE+';font-weight:600">패 '+m.lose+'%</span></div>';}
+  function model(m,p,s){return Math.max(3,Math.min(93,Math.round(m.win+(p-m.kor.poss)*1.1+(s-m.kor.sot)*3.5)));}
+  function sim(m){var p=m.kor.poss,s=m.kor.sot;return '<div class="line"><label>점유율</label><input type="range" min="40" max="70" step="1" value="'+p+'" id="sp" oninput="scSim()"><span class="out" id="spv">'+p+'%</span></div><div class="line"><label>유효슈팅</label><input type="range" min="0" max="12" step="1" value="'+s+'" id="ss" oninput="scSim()"><span class="out" id="ssv">'+s+'</span></div><div class="big"><span style="font-size:13px;color:var(--text2)">조정 예상 승률</span><span class="n" id="swv">'+model(m,p,s)+'%</span></div><p class="note">점유율과 유효슈팅만으로 추정하는 교육용 모델입니다. 실제 승부는 더 많은 변수로 결정됩니다.</p>';}
+  function players(m){return m.pl.map(function(p){var c=p.r>=7.5?"#1d9e75":(p.r>=7?KOR:"#ba7517");return '<div class="pl"><span class="nm">'+p.n+'</span><div class="meter" style="flex:1"><div style="width:'+Math.round(p.r/10*100)+'%;background:'+c+'"></div></div><span class="rt" style="color:'+c+'">'+p.r.toFixed(1)+'</span></div>';}).join('');}
+  window.scSel=function(i){cur=i;render();};
+  window.scSim=function(){var m=M[cur];var p=+document.getElementById('sp').value,s=+document.getElementById('ss').value;document.getElementById('spv').textContent=p+'%';document.getElementById('ssv').textContent=s;document.getElementById('swv').textContent=model(m,p,s)+'%';};
+  function render(){var m=M[cur];document.getElementById('tabs').innerHTML=tabs();document.getElementById('score').innerHTML=score(m);document.getElementById('stats').innerHTML=STATS.map(function(s){return row(m,s);}).join('');document.getElementById('win').innerHTML=win(m);document.getElementById('sim').innerHTML=sim(m);document.getElementById('players').innerHTML=players(m);}
+  render();
+})();
+</script>
+</body>
+</html>

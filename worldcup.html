@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>프로젝트 월드컵 32강 · 바이브코딩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+  :root{
+    --page:#faf9f5; --surface:#ffffff; --surface2:#f4f3ee;
+    --text:#1f1e1c; --text2:#5f5e5a; --text3:#8f8e87;
+    --border:rgba(20,18,14,.12); --border2:rgba(20,18,14,.24);
+    --blue:#2f7fd4; --blue-ink:#0c447c; --blue-bg:#e6f1fb;
+    --amber:#ba7517; --amber-ink:#633806; --radius:14px; --radius-sm:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font-family:"Pretendard",-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:840px;margin:0 auto;padding:32px 22px 64px}
+  h1{font-size:27px;font-weight:700;margin:0}
+  .nav{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3);margin-bottom:18px}
+  .nav a{color:var(--text2);text-decoration:none}
+  .nav a:hover{color:var(--text)}
+  .nav b{color:var(--text);font-weight:600}
+  .title{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+  .title i{font-size:28px;color:var(--amber)}
+  .lead{font-size:15px;color:var(--text2);margin:0 0 22px}
+  button.go{font-family:inherit;font-size:16px;font-weight:600;color:#fff;background:var(--blue);border:none;padding:13px 24px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.12s}
+  button.go:hover{background:var(--blue-ink)}
+  button.ghost{font-family:inherit;font-size:15px;font-weight:600;color:var(--text);background:var(--surface);border:1.5px solid var(--border2);padding:11px 20px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  button.ghost:hover{border-color:var(--blue)}
+  .bar-wrap{height:7px;border-radius:4px;background:var(--surface2);overflow:hidden;margin-bottom:22px}
+  .bar-wrap>div{height:100%;background:var(--blue);width:0;transition:width .3s}
+  .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+  .mhead .r{font-size:16px;font-weight:600}
+  .mhead .c{font-size:13px;color:var(--text2)}
+  .match{display:grid;grid-template-columns:1fr 44px 1fr;gap:13px;align-items:stretch}
+  .pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:19px 20px;cursor:pointer;display:flex;flex-direction:column;gap:11px;min-height:150px;transition:.12s}
+  .pcard:hover{border-color:var(--blue);transform:translateY(-3px)}
+  .vs{align-self:center;width:40px;height:40px;border-radius:50%;background:var(--surface2);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;align-self:flex-start;font-weight:600}
+  .pn{font-size:17px;font-weight:700;line-height:1.35}
+  .pb{font-size:13px;color:var(--text2)}
+  .rung{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;margin-top:auto}
+  .champ{border:2px solid var(--blue);border-radius:var(--radius);padding:20px 22px;margin-bottom:26px}
+  .champ .pn{font-size:22px;margin:9px 0 4px}
+  .ty{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+  .ty .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .ty .ic i{font-size:22px}
+  .tally{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+  .tally .l{width:104px;font-size:13px}
+  .tally .m{flex:1;height:15px;border-radius:8px;background:var(--surface2);overflow:hidden}
+  .tally .m>div{height:100%}
+  .tally .p{width:38px;text-align:right;font-size:13px;color:var(--text2)}
+  .path{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:24px}
+  .step{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;background:var(--surface2);padding:8px 13px;border-radius:var(--radius-sm)}
+  .step.last{background:var(--blue-bg);color:var(--blue-ink);font-weight:600}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700}
+  .promptbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:8px 0 22px}
+  .promptbox .pt{font-size:13.5px;color:var(--text2);line-height:1.7;white-space:pre-wrap}
+  .row-btn{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+  .toast{font-size:13px;color:var(--blue-ink);opacity:0;transition:.2s}
+  .toast.on{opacity:1}
+  .tip{font-size:13px;color:var(--text3);margin-top:20px}
+  @media(max-width:560px){.match{grid-template-columns:1fr 36px 1fr;gap:8px}.pcard{padding:15px;min-height:140px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="index.html"><i class="ti ti-arrow-left" style="font-size:14px;vertical-align:-2px"></i> 경기 분석</a><i class="ti ti-chevron-right" style="font-size:15px"></i><b>프로젝트 월드컵</b></div>
+
+  <div id="start">
+    <div class="title"><i class="ti ti-trophy"></i><h1>프로젝트 월드컵 2026 · 32강</h1></div>
+    <p class="lead">끌리는 프로젝트를 31번 고르면 우승작과 함께 <b>당신의 빌더 유형</b>, 그리고 <b>어느 단계부터 시작할지</b>가 나옵니다. 후보 32개는 전부 하루~일주일 안에 만들 수 있는 것들이에요.</p>
+    <button class="go" onclick="begin()"><i class="ti ti-ball-football" style="font-size:19px"></i> 32강 시작</button>
+    <p class="tip"><i class="ti ti-bulb" style="font-size:15px;vertical-align:-2px"></i> 참고: 이 화면도 바이브코딩으로 만든 앱입니다.</p>
+  </div>
+
+  <div id="match" style="display:none">
+    <div class="mhead"><span class="r" id="round"></span><span class="c" id="count"></span></div>
+    <div class="bar-wrap"><div id="bar"></div></div>
+    <div class="match">
+      <div class="pcard" id="c0" onclick="pick(0)"></div>
+      <div class="vs">VS</div>
+      <div class="pcard" id="c1" onclick="pick(1)"></div>
+    </div>
+  </div>
+
+  <div id="result" style="display:none"></div>
+</div>
+
+<script>
+(function(){
+  var TYPES={
+    PLAY:{label:"게임·재미형",icon:"device-gamepad-2",bg:"#faece7",ink:"#712b13",desc:"규칙과 재미를 직접 설계할 때 가장 신나는 사람"},
+    TOOL:{label:"도구·생산성형",icon:"tool",bg:"#e6f1fb",ink:"#0c447c",desc:"불편한 걸 못 참고 바로 자동화하려는 사람"},
+    MEDIA:{label:"미디어·창작형",icon:"palette",bg:"#eeedfe",ink:"#26215c",desc:"눈에 보이는 결과물을 만들 때 몰입하는 사람"},
+    DATA:{label:"데이터·분석형",icon:"chart-bar",bg:"#e1f5ee",ink:"#04342c",desc:"숫자와 자료에서 답을 찾아내는 사람"},
+    BIZ:{label:"창업·자동화형",icon:"rocket",bg:"#faeeda",ink:"#633806",desc:"만든 걸 세상에 내보내고 굴려보려는 사람"}
+  };
+  var LADDER=["화면 + 상태","입력 → 변환","로컬 저장 (CRUD)","로직 엔진","파일·미디어 처리","외부 API","데이터·시각화","서버·봇·배포"];
+  var C=[
+    {n:"오목 게임",t:"PLAY",r:3,b:"좌표와 승패 판정"},
+    {n:"틱택토 AI 대전",t:"PLAY",r:3,b:"미니맥스로 AI 상대 만들기"},
+    {n:"2048 클론",t:"PLAY",r:3,b:"키 입력과 그리드 상태"},
+    {n:"카드 뒤집기 기억력",t:"PLAY",r:3,b:"애니메이션과 점수 시스템"},
+    {n:"단어 맞추기 게임",t:"PLAY",r:2,b:"Wordle형 문자열 판정"},
+    {n:"미로 탈출 게임",t:"PLAY",r:3,b:"맵 배열과 충돌 처리"},
+    {n:"방탈출 텍스트 어드벤처",t:"PLAY",r:2,b:"상태 기반 스토리 분기"},
+    {n:"포모도로 타이머",t:"TOOL",r:0,b:"첫 앱으로 딱, 타이머와 상태"},
+    {n:"메트로놈",t:"TOOL",r:0,b:"오디오 타이밍의 기본"},
+    {n:"QR 코드 생성기",t:"TOOL",r:1,b:"입력값을 이미지로 변환"},
+    {n:"단위 변환기",t:"TOOL",r:1,b:"폼 입력과 계산"},
+    {n:"회의 타이머",t:"TOOL",r:0,b:"발표·토론 시간 관리"},
+    {n:"독서 기록장",t:"TOOL",r:2,b:"추가·삭제·태그, 로컬 저장"},
+    {n:"업무 체크리스트",t:"TOOL",r:2,b:"반복 일정과 상태 토글"},
+    {n:"이미지 필터 앱",t:"MEDIA",r:4,b:"업로드와 canvas 필터"},
+    {n:"색상 팔레트 추출기",t:"MEDIA",r:4,b:"이미지에서 색 뽑기"},
+    {n:"이미지 리사이저",t:"MEDIA",r:4,b:"업로드와 크기 변환"},
+    {n:"썸네일 생성기",t:"MEDIA",r:5,b:"템플릿과 이미지 합성"},
+    {n:"포트폴리오 생성기",t:"MEDIA",r:1,b:"템플릿으로 나를 소개"},
+    {n:"프롬프트 라이브러리",t:"MEDIA",r:2,b:"태그와 검색으로 정리"},
+    {n:"키워드 빈도 분석",t:"DATA",r:6,b:"텍스트 처리와 집계"},
+    {n:"CSV 정리 도구",t:"DATA",r:6,b:"컬럼 매핑과 데이터 파싱"},
+    {n:"엑셀 자동 차트",t:"DATA",r:6,b:"업로드와 시각화"},
+    {n:"설문+결과 차트",t:"DATA",r:6,b:"응답 수집과 시각화"},
+    {n:"플래시카드 생성기",t:"DATA",r:6,b:"CSV 가져오기로 암기카드"},
+    {n:"객관식 퀴즈 생성기",t:"DATA",r:3,b:"문제 자동 생성"},
+    {n:"개인 CRM",t:"BIZ",r:5,b:"연락처와 후속 알림"},
+    {n:"가격 비교 메모장",t:"BIZ",r:6,b:"항목 정리와 비교"},
+    {n:"랜딩+대기자 명단",t:"BIZ",r:7,b:"이메일 수집과 첫 배포"},
+    {n:"제휴 링크 모음",t:"BIZ",r:7,b:"랜딩과 클릭 분석"},
+    {n:"쿠폰 발급 앱",t:"BIZ",r:7,b:"QR 발급과 검증"},
+    {n:"텔레그램 일정 봇",t:"BIZ",r:7,b:"봇 API로 자동 알림"}
+  ];
+  var ROUND={32:"32강",16:"16강",8:"8강",4:"4강",2:"결승"}, TOTAL=31;
+  var round=[],next=[],idx=0,done=0,score={};
+  function reset(){score={PLAY:0,TOOL:0,MEDIA:0,DATA:0,BIZ:0};}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function badge(t){var x=TYPES[t];return '<span class="badge" style="background:'+x.bg+';color:'+x.ink+'"><i class="ti ti-'+x.icon+'" style="font-size:14px"></i>'+x.label+'</span>';}
+  function cardHTML(c){return badge(c.t)+'<div class="pn">'+c.n+'</div><div class="pb">'+c.b+'</div><div class="rung"><i class="ti ti-stairs-up" style="font-size:14px"></i>사다리 '+c.r+'단계 · '+LADDER[c.r]+'</div>';}
+  window.begin=function(){round=shuffle(C);next=[];idx=0;done=0;reset();document.getElementById('start').style.display='none';document.getElementById('result').style.display='none';document.getElementById('match').style.display='block';renderMatch();};
+  function renderMatch(){document.getElementById('round').textContent=ROUND[round.length]||'결승';document.getElementById('count').textContent=(done+1)+' / '+TOTAL+' 경기';document.getElementById('bar').style.width=Math.round(done/TOTAL*100)+'%';document.getElementById('c0').innerHTML=cardHTML(round[idx]);document.getElementById('c1').innerHTML=cardHTML(round[idx+1]);}
+  window.pick=function(side){var w=round[idx+side];score[w.t]++;next.push(w);idx+=2;done++;if(idx>=round.length){if(next.length===1){return finish(next[0]);}round=next;next=[];idx=0;}renderMatch();};
+  function path(champ){var p=[];for(var r=0;r<=champ.r;r++){var at=C.filter(function(c){return c.r===r;});if(!at.length)continue;var pref=at.filter(function(c){return c.t===champ.t;})[0]||at[0];p.push(pref);}p=p.filter(function(c,i,a){return a.indexOf(c)===i;});var ci=p.indexOf(champ);if(ci<0){p.push(champ);}else{p.splice(ci,1);p.push(champ);}if(p.length>4){p=[p[0]].concat(p.slice(-3));}return p;}
+  function finish(champ){
+    var topT="PLAY",max=-1;for(var k in score){if(score[k]>max){max=score[k];topT=k;}}
+    var T=TYPES[topT];
+    var tot=0;for(var z in score){tot+=score[z];}tot=tot||1;
+    var keys=Object.keys(score).sort(function(a,b){return score[b]-score[a];});
+    var rows=keys.map(function(k){var pct=Math.round(score[k]/tot*100);var x=TYPES[k];return '<div class="tally"><span class="l" style="color:'+(k===topT?'var(--text)':'var(--text2)')+';font-weight:'+(k===topT?600:400)+'">'+x.label+'</span><div class="m"><div style="width:'+pct+'%;background:'+x.ink+';opacity:'+(k===topT?1:.5)+'"></div></div><span class="p">'+pct+'%</span></div>';}).join('');
+    var pp=path(champ);
+    var steps=pp.map(function(c,i){return '<span class="step'+(c===champ?' last':'')+'"><span class="num">'+c.r+'</span>'+c.n+'</span>'+(i<pp.length-1?'<i class="ti ti-arrow-right" style="font-size:16px;color:var(--text3)"></i>':'');}).join('');
+    var first=pp[0];
+    var prompt='나는 바이브코딩 입문자야. "'+first.n+'"('+first.b+')를 첫 프로젝트로 만들려고 해.\n이걸 30분 안에 동작하는 버전까지 만드는 단계를 알려주고, 첫 화면을 만들 프롬프트를 같이 써줘.';
+    window.__prompt=prompt;
+    var html=
+      '<div class="title"><i class="ti ti-trophy"></i><h1>우승 프로젝트</h1></div>'+
+      '<div class="champ">'+badge(champ.t)+'<div class="pn">'+champ.n+'</div><div class="pb">'+champ.b+' · 사다리 '+champ.r+'단계 ('+LADDER[champ.r]+')</div></div>'+
+      '<div class="ty"><div class="ic" style="background:'+T.bg+'"><i class="ti ti-'+T.icon+'" style="color:'+T.ink+'"></i></div><div><div style="font-size:12px;color:var(--text3)">당신의 빌더 유형</div><div style="font-size:18px;font-weight:700">'+T.label+'</div></div></div>'+
+      '<p style="font-size:14px;color:var(--text2);margin:0 0 18px">'+T.desc+'</p>'+
+      rows+
+      '<div class="sec" style="margin:28px 0 4px;font-size:15px"><i class="ti ti-route" style="font-size:17px"></i>여기서부터 만들면 됩니다</div>'+
+      '<p style="font-size:13px;color:var(--text2);margin:0 0 14px">0단계부터 한 번에 한 가지씩 얹어 우승작까지 올라가는 경로예요.</p>'+
+      '<div class="path">'+steps+'</div>'+
+      '<div class="sec" style="margin:24px 0 4px;font-size:15px"><i class="ti ti-message-2" style="font-size:17px"></i>첫 프로젝트 시작 프롬프트</div>'+
+      '<p style="font-size:13px;color:var(--text2);margin:0 0 8px">아래 프롬프트를 복사해 ChatGPT나 Claude에 그대로 붙여넣으면 바로 시작할 수 있어요.</p>'+
+      '<div class="promptbox"><div class="pt" id="ptxt"></div></div>'+
+      '<div class="row-btn"><button class="ghost" onclick="copyPrompt()"><i class="ti ti-copy" style="font-size:16px"></i> 프롬프트 복사</button><button class="ghost" onclick="begin()"><i class="ti ti-refresh" style="font-size:16px"></i> 다시 하기</button><span class="toast" id="toast">복사됐어요</span></div>';
+    document.getElementById('match').style.display='none';
+    var r=document.getElementById('result');r.innerHTML=html;r.style.display='block';
+    document.getElementById('ptxt').textContent=prompt;
+  }
+  window.copyPrompt=function(){var t=document.getElementById('toast');var done=function(){t.classList.add('on');setTimeout(function(){t.classList.remove('on');},1600);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(window.__prompt).then(done,done);}else{var ta=document.createElement('textarea');ta.value=window.__prompt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}};
+})();
+</script>
+</body>
+</html>
